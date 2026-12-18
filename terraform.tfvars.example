@@ -1,0 +1,31 @@
+# Copy this file to terraform.tfvars and customize before running Launch-Infra.ps1.
+# webapp_one_name, webapp_two_name, and key_vault_name must each be globally unique
+# across all of Azure, so change the "-change-me" suffixes to something unique to you.
+
+resource_group_name = "demo-twin-webapp-rg"
+location            = "Canada Central"
+environment         = "demo"
+owner               = "demo-team"
+
+service_plan_one_name = "demo-sp-one"
+service_plan_one_sku  = "B1"
+webapp_one_name       = "demo-webapp-one-change-me"
+
+service_plan_two_name = "demo-sp-two"
+service_plan_two_sku  = "B1"
+webapp_two_name       = "demo-webapp-two-change-me"
+
+key_vault_name = "demo-kv-change-me"
+
+whitelisted_ips = [
+  {
+    name       = "office-network"
+    ip_address = "203.0.113.0/24"
+    priority   = 100
+  },
+  {
+    name       = "vpn-network"
+    ip_address = "198.51.100.0/24"
+    priority   = 110
+  }
+]
